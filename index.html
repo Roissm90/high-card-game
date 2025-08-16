@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>High Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="./styles/styles.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+
+  <body>
+    <div class="container-grid">
+      <h1 class="title-game">High Card</h1>
+
+      <div class="game-wrapper">
+        <!-- Panel izquierdo: selección de palo / marcador / controles -->
+        <aside class="game-info">
+          <div class="score-box">
+            <!--<p>Rondas</p>-->
+            <div class="score-line">
+              <span>Player:</span> <span id="rounds-player">0</span>
+            </div>
+            <div class="score-line">
+              <span>CPU:</span> <span id="rounds-ai">0</span>
+            </div>
+            <div class="score-line small">
+              <span>Player VS CPU <br>(current round):</span>
+              <div>
+                <span id="duels-player">0</span> 
+                - 
+                <span id="duels-ai">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="suit-select">
+            <p>Choose your deck</p>
+            <div class="suit-buttons">
+              <button class="suit-btn hearts" data-suit="hearts">♥</button>
+              <button class="suit-btn spades" data-suit="spades">♠</button>
+              <button class="suit-btn clubs" data-suit="clubs">♣</button>
+              <button class="suit-btn diamonds" data-suit="diamonds">♦</button>
+            </div>
+            <p class="ai-suit">
+              CPU's deck: <span id="ai-suit-label">—</span>
+            </p>
+          </div>
+
+          <div class="controls">
+            <button id="btn-new-round" disabled>New round</button>
+            <button id="btn-change-suit" disabled>Change deck</button>
+          </div>
+        </aside>
+
+        <!-- Zona central: mesa de juego -->
+        <main class="game-table">
+          <div class="area ai-area">
+            <h3>CPU</h3>
+            <div id="ai-hand" class="hand"></div>
+          </div>
+
+          <div class="arena">
+            <div class="play-slot">
+              <div class="slot ai-slot">
+                <div class="slot-label">CPU's card</div>
+                <div id="ai-play" class="played"></div>
+              </div>
+              <div class="slot player-slot">
+                <div class="slot-label">Player's card</div>
+                <div id="player-play" class="played"></div>
+              </div>
+            </div>
+            <div id="result" class="result"></div>
+          </div>
+
+          <div class="area player-area">
+            <h3>Player</h3>
+            <div id="player-hand" class="hand"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>
